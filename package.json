@@ -1,0 +1,50 @@
+{
+  "name": "gamevault",
+  "version": "1.0.0",
+  "description": "GameVault - a personal game launcher",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.4.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.gamevault.app",
+    "productName": "GameVault",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "GameVault-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "GameVault-Portable.exe"
+    }
+  },
+  "author": "GameVault",
+  "license": "MIT"
+}

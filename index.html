@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; media-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>GameVault</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg"></div><div id="bgDim"></div><div id="dragbar"></div><div id="frame"></div>
+
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand"><span class="logo"></span>GameVault</div>
+      <button class="btn primary wide" data-act="add" data-icon="plus">Add Game</button>
+      <div class="gap"></div>
+      <button class="nav" data-act="nav" data-page="library" data-icon="library">Library</button>
+      <button class="nav" data-act="nav" data-page="favorites" data-icon="heart">Favorites</button>
+      <div class="side-head"><span>Collections</span><button class="mini" data-act="new-col" title="New collection" data-icon="plus"></button></div>
+      <div id="colList"></div>
+      <button class="nav" data-act="nav" data-page="settings" data-icon="sliders">Settings</button>
+      <div id="player"></div>
+      <div class="side-foot" id="count"></div>
+    </aside>
+
+    <main id="main">
+      <div id="topbar">
+        <div class="search"><span id="searchIcon"></span><input id="search" placeholder="Search your games" autocomplete="off"></div>
+        <div class="spacer"></div>
+        <button class="btn" data-act="random" data-icon="dice">Surprise me</button>
+        <button class="btn" id="editToggle" data-act="edit-toggle" data-icon="edit">Edit Mode</button>
+      </div>
+      <div id="page" class="page"></div>
+    </main>
+  </div>
+
+  <aside id="editPanel" class="panel"></aside>
+  <div id="modalRoot"></div>
+  <div id="toasts"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
